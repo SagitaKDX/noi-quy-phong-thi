@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nội quy phòng thi</title>
+<meta name="claude:search" content="Bộ slide phổ biến nội quy phòng thi giữa kỳ, viết bằng React, xem tốt trên điện thoại và máy chiếu. Người dùng chuyển slide bằng nút hoặc phím mũi tên, sửa nội dung bằng trình chỉnh JSON. Slide cuối tổng hợp toàn bộ quy định kèm đồng hồ đếm ngược 2 tiếng có bắt đầu, tạm dừng và đặt lại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#efeae4);--mute:light-dark(#5d5750,#a79f96);
+--panel:light-dark(#ffffff,#221f1c);--line:light-dark(#d3cec7,#34302c);
+--acc:light-dark(#c8371e,#ff6a4d);--accInk:#fff;--ok:light-dark(#1f6b4a,#5fd3a0);--warn:light-dark(#b26b00,#ffb347)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+#boot{padding:40px;font-weight:600}
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer{display:flex;align-items:center;gap:10px;padding:8px clamp(12px,3vw,28px);flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}
+header b{font-weight:800}
+header .sp,footer .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:600}
+.pill.run{border-color:var(--acc);color:var(--acc)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(16px,4vw,48px) clamp(16px,4vw,56px)}
+.in{max-width:1240px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.5vw,28px)}
+h1,h2{margin:0;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6vw,72px)}
+h2{font-size:clamp(28px,4vw,52px)}
+.lead{font-size:clamp(17px,1.8vw,22px);color:var(--mute);margin:0;max-width:60ch}
+.num{color:var(--acc);font-weight:800;font-size:clamp(15px,1.4vw,18px)}
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+.cover .big{background:var(--acc);color:var(--accInk);border-radius:20px;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:300px}
+.cover .big strong{font-size:clamp(72px,11vw,160px);line-height:.9;font-weight:800;font-variant-numeric:tabular-nums}
+.cover .big span{font-size:clamp(16px,1.6vw,20px);font-weight:600}
+.cover .t{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tag{font-weight:600;color:var(--acc);font-size:clamp(16px,1.6vw,20px)}
+/* lists */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px);display:flex;gap:14px;align-items:flex-start}
+.card p{margin:0;font-size:clamp(16px,1.5vw,19px)}
+.card ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px}
+.ic.no{background:var(--acc);color:var(--accInk)}
+.ic.ok{background:var(--ok);color:var(--panel)}
+.ic.info{background:var(--ink);color:var(--bg)}
+.note{border-left:4px solid var(--acc);padding:8px 14px;margin:0;font-weight:500}
+/* penalty */
+.pen{display:grid;gap:14px}
+.pen .row{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center}
+.pen .row p{margin:0;font-weight:600;font-size:clamp(16px,1.5vw,19px)}
+.lv{display:flex;gap:8px;flex-wrap:wrap}
+.lv span{flex:1 1 140px;padding:10px 14px;border-radius:10px;font-weight:600;background:color-mix(in srgb,var(--acc) calc(var(--k)*30%),var(--panel));color:var(--ink);border:1px solid var(--line)}
+.lv span.hot{color:var(--accInk)}
+/* steps */
+.steps{display:grid;gap:12px;counter-reset:s}
+.steps div{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:clamp(16px,1.5vw,19px)}
+.steps div::before{content:counter(s);width:56px;height:56px;border-radius:14px;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:800;font-size:26px}
+/* code */
+.codebox{background:var(--panel);border:2px dashed var(--acc);border-radius:20px;padding:clamp(20px,4vw,48px);text-align:center}
+.codebox input{width:100%;max-width:720px;text-align:center;font-size:clamp(40px,9vw,120px);font-weight:800;letter-spacing:.08em;border:0;background:transparent;font-variant-numeric:tabular-nums}
+/* final */
+.final{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.timer{container-type:inline-size;background:var(--panel);color:var(--ink);border:2px solid var(--acc);border-radius:20px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:16px;position:sticky;top:0}
+.timer .clock{font-size:min(18cqi,140px);white-space:nowrap;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer.warn .clock{color:var(--warn)}
+.timer.danger .clock{color:var(--acc)}
+.timer.over .clock{color:var(--acc);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.35}}
+.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.timer .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-weight:500}
+.timer .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.timer .ctl button,.timer select{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.timer .ctl button.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.timer select{min-height:44px;border-radius:10px;padding:0 10px;font-weight:600}
+.timer select option{color:#141210}
+.sum{display:grid;gap:6px}.sum h2{font-size:clamp(26px,3vw,40px)}
+.sum h3{margin:8px 0 0;font-size:16px;color:var(--acc);font-weight:800}
+.sum ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.sum li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;line-height:1.4}
+.logos{display:flex;align-items:center;gap:12px}
+.logos img{height:34px;width:auto;display:block}
+.vu{display:block;height:34px;aspect-ratio:881/555;background:var(--ink);-webkit-mask:url(assets/logo-white.png) center/contain no-repeat;mask:url(assets/logo-white.png) center/contain no-repeat}
+.logos i{width:1px;height:28px;background:var(--line)}
+.cover .brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cover .brand img{height:clamp(56px,7vw,84px);width:auto;display:block}
+.cover .brand .chip{background:#fff;border-radius:12px;padding:8px 12px}
+.cover .brand .chip img{height:clamp(40px,5vw,68px)}
+@media(max-width:520px){.logos img,.vu{height:26px}header b{font-size:15px}}
+/* footer */
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-height:12px;height:12px;width:12px;padding:0;border-radius:99px;background:var(--line);border:0}
+.dots button.on{width:32px;background:var(--acc)}
+.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-16px -4px}
+/* editor */
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal>div{background:var(--panel);border-radius:16px;width:min(900px,100%);max-height:90dvh;display:flex;flex-direction:column;gap:12px;padding:20px}
+.modal textarea{flex:1;min-height:50dvh;width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);resize:vertical}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.err{color:var(--acc);font-weight:600}
+@media(max-width:860px){.cover,.final,.pen .row{grid-template-columns:minmax(0,1fr)}.timer{position:static}.in{justify-content:flex-start}header .hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root"><p id="boot">Đang tải slide…</p></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+{
+const { useState, useEffect, useRef, useCallback } = React;
+
+/* ===== NỘI DUNG — sửa ở đây (hoặc bấm "Sửa nội dung" trên trang) ===== */
+const DEFAULT_DECK = {
+  header: "Nội quy phòng thi",
+  minutes: 120,
+  slides: [
+    { type: "cover", tag: "Chương trình đào tạo AI Thực chiến", title: "Nội quy phòng thi", sub: "Bài thi giữa kỳ", date: "Ngày 23 tháng 10 năm 2026", bigNum: "90", bigLabel: "phút làm bài" },
+    { type: "list", title: "Quy định đối với thí sinh trong phòng thi", items: [
+      { tag: "no", t: "KHÔNG sử dụng trong phòng thi:", sub: ["Tài liệu, ghi chú", "Điện thoại, đồng hồ, thiết bị điện tử có chức năng thu, phát sóng, lưu trữ dữ liệu bài thi", "Bình nước, chất lỏng"] },
+      { tag: "ok", t: "Chỉ được sử dụng: bút, giấy tờ tùy thân. Túi xách, balo, đồ dùng cá nhân để gọn phía dưới chân trong quá trình thi." },
+      { tag: "no", t: "KHÔNG trao đổi, sao chép bài hoặc gây mất trật tự trong phòng thi." },
+      { tag: "no", t: "KHÔNG rời khỏi chỗ ngồi nếu không được cán bộ coi thi cho phép." },
+      { tag: "no", t: "KHÔNG rời phòng thi trong suốt thời gian làm bài.", sub: ["Thí sinh hoàn thành bài thi sớm vẫn ngồi tại chỗ theo quy định."] },
+      { tag: "info", t: "Khi cần hỗ trợ, giơ tay và chờ cán bộ coi thi đến hỗ trợ." }
+    ]},
+    { type: "penalty", title: "Xử lý vi phạm quy chế thi", groups: [
+      { act: "Nhìn bài hoặc trao đổi bài trong khi thi", levels: ["Lần 1: nhắc nhở", "Lần 2: trừ điểm bài thi", "Lần 3: hủy kết quả bài thi"] },
+      { act: "Trao đổi giấy nháp có nội dung bài làm; mang tài liệu, thiết bị điện tử hoặc thiết bị thu, phát sóng, lưu trữ dữ liệu vào phòng thi", levels: ["Trừ điểm bài thi", "Hủy kết quả bài thi, tùy mức độ vi phạm"] },
+      { act: "Nhờ người khác thi hộ hoặc truy cập trái phép vào bài thi", levels: ["Hủy kết quả bài thi", "Đình chỉ thi ngay lập tức"] }
+    ]},
+    { type: "list", title: "Quy định về bảo mật", items: [
+      { tag: "info", t: "Đề thi và ngân hàng câu hỏi thuộc tài sản của Chương trình." },
+      { tag: "no", t: "Học viên không được sao chép, phát tán dưới bất kỳ hình thức nào." },
+      { tag: "no", t: "Mọi hành vi vi phạm có thể bị xử lý theo quy định của pháp luật." }
+    ]},
+    { type: "list", title: "Các vấn đề cần lưu ý", items: [
+      { tag: "info", t: "Sự cố kỹ thuật (mất Internet, bị đăng xuất đột ngột): giữ nguyên vị trí, giơ tay báo cán bộ coi thi để được hỗ trợ." },
+      { tag: "info", t: "Hỏa hoạn hoặc tình huống khẩn cấp: bình tĩnh và làm theo hướng dẫn thoát hiểm của Ban tổ chức." },
+      { tag: "info", t: "Sức khỏe không đảm bảo để bắt đầu hoặc tiếp tục làm bài: báo ngay cán bộ coi thi để được hỗ trợ kịp thời." }
+    ]},
+    { type: "steps", title: "Quy trình làm bài thi", items: [
+      "Đăng nhập: ID là email học tập VinUni, Password là mã học viên.",
+      "Nhập Access Code để vào bài thi.",
+      "Làm bài thi trong vòng 90 phút.",
+      "Hết giờ thi: submit bài thi và LOG OUT khỏi hệ thống thi.",
+      "Ký nhận nộp bài thi và giấy nháp trên danh sách thí sinh."
+    ]},
+    { type: "list", title: "Hướng dẫn làm bài thi", items: [
+      { tag: "info", t: "Đọc kỹ đề bài trước khi trả lời." },
+      { tag: "info", t: "Câu hỏi trắc nghiệm: chọn đáp án đúng nhất." },
+      { tag: "info", t: "Câu hỏi tự luận: viết ngắn gọn, súc tích theo yêu cầu số từ, bằng tiếng Anh hoặc tiếng Việt không dấu." },
+      { tag: "no", t: "Không sử dụng tài liệu, điện thoại hoặc công cụ AI trong quá trình làm bài." },
+      { tag: "no", t: "Không trao đổi thông tin, gian lận dưới mọi hình thức." },
+      { tag: "info", t: "Hoàn thành bài trước giờ: ở lại trong phòng thi và giữ yên lặng đến hết giờ." }
+    ], note: "Nội dung đề thi: toàn bộ kiến thức được đào tạo trong 6 tuần đầu tiên tại VinUni." },
+    { type: "code", title: "Access Code", label: "Thí sinh nhập Access Code:" },
+    { type: "final", title: "Toàn bộ nội quy", groups: [
+      { h: "Trong phòng thi", items: ["Không dùng tài liệu, điện thoại, đồng hồ, thiết bị điện tử, bình nước", "Chỉ dùng bút và giấy tờ tùy thân; túi, balo để dưới chân", "Không trao đổi, sao chép bài, gây mất trật tự", "Không rời chỗ ngồi, không rời phòng thi khi chưa hết giờ", "Cần hỗ trợ: giơ tay chờ cán bộ coi thi"] },
+      { h: "Xử lý vi phạm", items: ["Nhìn, trao đổi bài: nhắc nhở → trừ điểm → hủy kết quả", "Mang tài liệu, thiết bị, trao đổi nháp: trừ điểm hoặc hủy kết quả", "Thi hộ, truy cập trái phép: hủy kết quả, đình chỉ thi"] },
+      { h: "Bảo mật", items: ["Không sao chép, phát tán đề thi và ngân hàng câu hỏi dưới mọi hình thức"] },
+      { h: "Quy trình", items: ["Đăng nhập email VinUni + mã học viên → nhập Access Code", "Hết giờ: submit, LOG OUT, ký nhận nộp bài và giấy nháp"] }
+    ]}
+  ]
+};
+/* ===== HẾT PHẦN NỘI DUNG ===== */
+
+const KEY = "nqpt-deck-v1", TKEY = "nqpt-timer-v1", CKEY = "nqpt-code-v1";
+const load = (k) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const pad = (n) => String(n).padStart(2, "0");
+const fmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; };
+const hm = (t) => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+/* ---- timer hook: lưu endAt nên tải lại trang vẫn chạy tiếp ---- */
+function useTimer(defMin) {
+  const saved = load(TKEY);
+  const [dur, setDur] = useState(saved?.dur ?? defMin);
+  const [endAt, setEndAt] = useState(saved?.endAt ?? null);
+  const [left, setLeft] = useState(saved?.left ?? (saved?.dur ?? defMin) * 60000);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(id); }, []);
+  useEffect(() => save(TKEY, { dur, endAt, left }), [dur, endAt, left]);
+  const remain = endAt ? endAt - now : left;
+  return {
+    dur, remain, running: !!endAt, endAt, total: dur * 60000,
+    start: () => { if (!endAt) setEndAt(Date.now() + left); },
+    pause: () => { if (endAt) { setLeft(Math.max(0, endAt - Date.now())); setEndAt(null); } },
+    reset: (m = dur) => { setDur(m); setEndAt(null); setLeft(m * 60000); },
+    add: (min) => endAt ? setEndAt(endAt + min * 60000) : setLeft(l => Math.max(0, l) + min * 60000)
+  };
+}
+
+const Ic = ({ tag }) => <span className={"ic " + tag} aria-hidden="true">{tag === "no" ? "✕" : tag === "ok" ? "✓" : "!"}</span>;
+
+function Slide({ s, i, n, timer, deck }) {
+  const head = i > 0 && <span className="num">{pad(i + 1)} / {pad(n)}</span>;
+  if (s.type === "cover") return (
+    <div className="in"><div className="cover">
+      <div className="t"><span className="tag">{s.tag}</span><h1>{s.title}</h1><p className="lead">{s.sub}<br />{s.date}</p></div>
+      <div className="big"><div className="brand"><img src="assets/logo-white.png" alt="VinUniversity" /><span className="chip"><img src="assets/vingroup.png" alt="Vingroup" /></span></div><div><strong>{s.bigNum}</strong><br /><span>{s.bigLabel}</span></div></div>
+    </div></div>);
+  if (s.type === "list") return (
+    <div className="in">{head}<h2>{s.title}</h2>
+      <div className="grid">{s.items.map((it, k) => (
+        <div className="card" key={k}><Ic tag={it.tag} /><div><p>{it.t}</p>{it.sub && <ul>{it.sub.map((x, j) => <li key={j}>{x}</li>)}</ul>}</div></div>))}
+      </div>{s.note && <p className="note">{s.note}</p>}</div>);
+  if (s.type === "penalty") return (
+    <div className="in">{head}<h2>{s.title}</h2>
+      <div className="pen">{s.groups.map((g, k) => (
+        <div className="row" key={k}><p>{g.act}</p>
+          <div className="lv">{g.levels.map((l, j) => { const r = (j + 1) / g.levels.length; return <span key={j} className={r > .99 ? "hot" : ""} style={{ "--k": r > .99 ? 3.4 : r * 1.6 }}>{l}</span>; })}</div>
+        </div>))}</div></div>);
+  if (s.type === "steps") return (
+    <div className="in">{head}<h2>{s.title}</h2><div className="steps">{s.items.map((x, k) => <div key={k}>{x}</div>)}</div></div>);
+  if (s.type === "code") return <CodeSlide s={s} head={head} />;
+  if (s.type === "final") return (
+    <div className="in">{head}<div className="final">
+      <div className="sum"><h2>{s.title}</h2>{s.groups.map((g, k) => <React.Fragment key={k}><h3>{g.h}</h3><ul>{g.items.map((x, j) => <li key={j}>{x}</li>)}</ul></React.Fragment>)}</div>
+      <Timer t={timer} presets={[60, 90, 120, 150, 180]} />
+    </div></div>);
+  return <div className="in"><h2>{s.title}</h2></div>;
+}
+
+function CodeSlide({ s, head }) {
+  const [code, setCode] = useState(load(CKEY) ?? "");
+  useEffect(() => save(CKEY, code), [code]);
+  return (<div className="in">{head}<h2>{s.title}</h2>
+    <div className="codebox"><p className="lead" style={{ margin: "0 auto 12px" }}>{s.label}</p>
+      <input id="access-code" aria-label="Access Code" value={code} placeholder="••••••" onChange={e => setCode(e.target.value.toUpperCase())} /></div></div>);
+}
+
+function Timer({ t, presets }) {
+  const r = t.remain, pct = Math.max(0, Math.min(100, (r / t.total) * 100));
+  const cls = r <= 0 ? "over" : r <= 5 * 60000 ? "danger" : r <= 15 * 60000 ? "warn" : "";
+  const label = r <= 0 ? "Hết giờ — dừng bút, submit và LOG OUT" : t.running ? `Kết thúc lúc ${hm(t.endAt)}` : "Đang dừng";
+  return (<div className={"timer " + cls} role="timer" aria-live="off">
+    <div className="meta"><span>Thời gian còn lại</span><span>{label}</span></div>
+    <div className="clock">{fmt(r)}</div>
+    <div className="bar"><i style={{ width: pct + "%" }} /></div>
+    <div className="ctl">
+      {t.running ? <button className="pri" onClick={t.pause}>Tạm dừng</button> : <button className="pri" onClick={t.start} disabled={r <= 0}>{r < t.total ? "Tiếp tục" : "Bắt đầu"}</button>}
+      <button onClick={() => t.add(5)}>+5 phút</button>
+      <button onClick={() => t.reset()}>Đặt lại</button>
+      <select aria-label="Thời lượng" value={t.dur} onChange={e => t.reset(+e.target.value)}>
+        {[...new Set([...presets, t.dur])].sort((a, b) => a - b).map(m => <option key={m} value={m}>{m} phút</option>)}
+      </select>
+    </div>
+    <div className="meta"><span>Tổng: {t.dur} phút</span><span>Còn 15 phút: vàng · còn 5 phút: đỏ</span></div>
+  </div>);
+}
+
+function Editor({ deck, onSave, onClose }) {
+  const [txt, setTxt] = useState(JSON.stringify(deck, null, 2));
+  const [err, setErr] = useState(""); const [msg, setMsg] = useState("");
+  const apply = () => { try { const d = JSON.parse(txt); if (!Array.isArray(d.slides)) throw new Error("Thiếu mảng slides"); onSave(d); onClose(); } catch (e) { setErr("JSON lỗi: " + e.message); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(txt); setMsg("Đã copy"); } catch { setMsg("Trình duyệt chặn copy — chọn tất cả rồi Ctrl/Cmd+C"); } };
+  return (<div className="modal" role="dialog" aria-modal="true" aria-label="Sửa nội dung" onKeyDown={e => e.key === "Escape" && onClose()}>
+    <div>
+      <div className="row"><b>Sửa nội dung (JSON)</b><span className="sp" style={{ flex: 1 }} /><button onClick={onClose}>Đóng</button></div>
+      <p style={{ margin: 0, color: "var(--mute)" }}>Loại slide: cover, list (tag: no / ok / info), penalty, steps, code, final. Nội dung lưu trong trình duyệt này; muốn mọi người cùng thấy thì copy JSON dán vào DEFAULT_DECK trong code rồi publish lại.</p>
+      <textarea id="deck-json" value={txt} onChange={e => { setTxt(e.target.value); setErr(""); }} spellCheck="false" />
+      {err && <div className="err">{err}</div>}
+      <div className="row"><button className="pri" onClick={apply}>Lưu</button><button onClick={copy}>Copy JSON</button>
+        <button onClick={() => { setTxt(JSON.stringify(DEFAULT_DECK, null, 2)); setErr(""); }}>Khôi phục mặc định</button><span>{msg}</span></div>
+    </div></div>);
+}
+
+function App() {
+  const [deck, setDeck] = useState(() => load(KEY) ?? DEFAULT_DECK);
+  const [i, setI] = useState(0);
+  const [edit, setEdit] = useState(false);
+  const ref = useRef(null); const tgt = useRef(0), pend = useRef(false);
+  const timer = useTimer(deck.minutes ?? 120);
+  const n = deck.slides.length;
+
+  const go = useCallback((k) => { const el = ref.current; if (!el) return; const t = Math.max(0, Math.min(n - 1, k)); tgt.current = t; pend.current = true; setI(t); el.scrollTo({ left: t * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [n]);
+  useEffect(() => { const el = ref.current; const f = () => { const w = el.clientWidth, r = Math.round(el.scrollLeft / w); if (pend.current) { if (Math.abs(el.scrollLeft - tgt.current * w) < 2) pend.current = false; return; } tgt.current = r; setI(r); }; el.addEventListener("scroll", f, { passive: true }); return () => el.removeEventListener("scroll", f); }, []);
+  useEffect(() => { const f = (e) => { if (edit || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (["ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); go(tgt.current + 1); }
+      if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(tgt.current - 1); }
+      if (e.key === "Home") go(0); if (e.key === "End") go(n - 1); };
+    addEventListener("keydown", f); return () => removeEventListener("keydown", f); }, [i, n, edit, go]);
+  useEffect(() => { const f = () => go(tgt.current); addEventListener("resize", f); return () => removeEventListener("resize", f); }, [i, go]);
+
+  const full = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch {} };
+  const saveDeck = (d) => { setDeck(d); save(KEY, d); };
+  const finalIdx = deck.slides.findIndex(s => s.type === "final");
+
+  return (<div className="app">
+    <header>
+      <div className="logos"><img src="assets/vingroup.png" alt="Vingroup" /><span className="vu" role="img" aria-label="VinUniversity" /><i /></div><b>{deck.header}</b><span className="sp" />
+      <button className={"pill" + (timer.running ? " run" : "")} onClick={() => finalIdx >= 0 && go(finalIdx)} title="Tới đồng hồ">⏱ {fmt(timer.remain)}</button>
+      <button className="hide" onClick={() => setEdit(true)}>Sửa nội dung</button>
+      <button onClick={full}>Toàn màn hình</button>
+    </header>
+    <main className="deck" ref={ref} tabIndex={-1}>
+      {deck.slides.map((s, k) => <section className="slide" key={k} aria-label={`Slide ${k + 1}`}><Slide s={s} i={k} n={n} timer={timer} deck={deck} /></section>)}
+    </main>
+    <footer>
+      <button onClick={() => go(i - 1)} disabled={i === 0} aria-label="Slide trước">←</button>
+      <div className="dots">{deck.slides.map((_, k) => <button key={k} className={k === i ? "on" : ""} aria-label={`Tới slide ${k + 1}`} onClick={() => go(k)} />)}</div>
+      <span className="sp" /><span className="num">{i + 1} / {n}</span>
+      <button className="pri" onClick={() => go(i + 1)} disabled={i === n - 1} aria-label="Slide sau">→</button>
+    </footer>
+    {edit && <Editor deck={deck} onSave={saveDeck} onClose={() => setEdit(false)} />}
+  </div>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+}
+</script>
+</body>
+</html>

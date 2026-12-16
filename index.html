@@ -131,6 +131,7 @@ const DEFAULT_DECK = {
     { type: "cover", tag: "Chương trình đào tạo AI Thực chiến", title: "Nội quy phòng thi", sub: "Bài thi giữa kỳ", date: "Ngày 23 tháng 10 năm 2026", bigNum: "90", bigLabel: "phút làm bài" },
     { type: "list", title: "Quy định đối với thí sinh trong phòng thi", items: [
       { tag: "no", t: "KHÔNG sử dụng trong phòng thi:", sub: ["Tài liệu, ghi chú", "Điện thoại, đồng hồ, thiết bị điện tử có chức năng thu, phát sóng, lưu trữ dữ liệu bài thi", "Bình nước, chất lỏng"] },
+      { tag: "no", t: "KHÔNG sử dụng công cụ AI (chatbot, trợ lý AI, tiện ích AI trên trình duyệt) dưới mọi hình thức." },
       { tag: "ok", t: "Chỉ được sử dụng: bút, giấy tờ tùy thân. Túi xách, balo, đồ dùng cá nhân để gọn phía dưới chân trong quá trình thi." },
       { tag: "no", t: "KHÔNG trao đổi, sao chép bài hoặc gây mất trật tự trong phòng thi." },
       { tag: "no", t: "KHÔNG rời khỏi chỗ ngồi nếu không được cán bộ coi thi cho phép." },
@@ -169,7 +170,7 @@ const DEFAULT_DECK = {
     ], note: "Nội dung đề thi: toàn bộ kiến thức được đào tạo trong 6 tuần đầu tiên tại VinUni." },
     { type: "code", title: "Access Code", label: "Thí sinh nhập Access Code:" },
     { type: "final", title: "Toàn bộ nội quy", groups: [
-      { h: "Trong phòng thi", items: ["Không dùng tài liệu, điện thoại, đồng hồ, thiết bị điện tử, bình nước", "Chỉ dùng bút và giấy tờ tùy thân; túi, balo để dưới chân", "Không trao đổi, sao chép bài, gây mất trật tự", "Không rời chỗ ngồi, không rời phòng thi khi chưa hết giờ", "Cần hỗ trợ: giơ tay chờ cán bộ coi thi"] },
+      { h: "Trong phòng thi", items: ["Không dùng tài liệu, điện thoại, đồng hồ, thiết bị điện tử, bình nước", "Không dùng công cụ AI dưới mọi hình thức", "Chỉ dùng bút và giấy tờ tùy thân; túi, balo để dưới chân", "Không trao đổi, sao chép bài, gây mất trật tự", "Không rời chỗ ngồi, không rời phòng thi khi chưa hết giờ", "Cần hỗ trợ: giơ tay chờ cán bộ coi thi"] },
       { h: "Xử lý vi phạm", items: ["Nhìn, trao đổi bài: nhắc nhở → trừ điểm → hủy kết quả", "Mang tài liệu, thiết bị, trao đổi nháp: trừ điểm hoặc hủy kết quả", "Thi hộ, truy cập trái phép: hủy kết quả, đình chỉ thi"] },
       { h: "Bảo mật", items: ["Không sao chép, phát tán đề thi và ngân hàng câu hỏi dưới mọi hình thức"] },
       { h: "Quy trình", items: ["Đăng nhập email VinUni + mã học viên → nhập Access Code", "Hết giờ: submit, LOG OUT, ký nhận nộp bài và giấy nháp"] }
